@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a2e">
+  <meta name="description" content="衡策 · 项目财务评估：从参数录入到评估报告的一体化项目财务测算工具。">
+  <title>衡策 · 项目财务评估</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+  <!-- ============ 自定义矢量图标库 ============ -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15 7h5M4 17h5M13 17h7M4 12h2M10 12h10"/><circle cx="13" cy="7" r="2"/><circle cx="11" cy="17" r="2"/><circle cx="8" cy="12" r="2"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 17v-4M12 17v-7M15 17v-2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M5.3 10A8 8 0 1 1 4 14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21 19H3z"/><path d="M12 9v4.5M12 16.4v.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/><path d="M17 12h.1"/></symbol>
+    <symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M8.5 11l1.4 7 2.1-5 2.1 5 1.4-7"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M8 9l4-4 4 4M5 20h14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/><path d="M16 8h3v3"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><path d="M4 21V8l6-3v16M10 21V3l10 4v14M3 21h19"/><path d="M14 9h2M14 13h2M14 17h2M7 10h1M7 14h1"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3M4 7h15v3"/><path d="M20 13h-5a2 2 0 0 0 0 4h5z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-glow" aria-hidden="true"></div>
+      <div class="sidebar-top">
+        <a class="brand" href="#input" data-view="input" aria-label="衡策项目财务评估 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect width="48" height="48" rx="14" fill="#f4efe2"/>
+              <path d="M15 34V14M33 34V14" stroke="#173a2e" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M15 28 33 20" stroke="#c26d4b" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="34" cy="13" r="2.2" fill="#c26d4b"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>衡策</strong><small>项目财务评估</small></span>
+        </a>
+        <button class="icon-button sidebar-close" id="btnSidebarClose" aria-label="关闭导航"><svg class="icon icon-sm"><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="sidebar-caption">工作台</div>
+      <nav class="side-nav" aria-label="视图切换">
+        <button class="side-link is-active" data-view="input" id="navInput">
+          <span class="side-link-icon"><svg class="icon icon-sm"><use href="#i-sliders"/></svg></span>
+          <span class="side-link-copy"><strong>参数录入</strong><small>11 个模块 · 实时试算</small></span>
+          <span class="side-link-index">01</span>
+        </button>
+        <button class="side-link" data-view="report" id="navReport">
+          <span class="side-link-icon"><svg class="icon icon-sm"><use href="#i-report"/></svg></span>
+          <span class="side-link-copy"><strong>评估报告</strong><small>结论 · 图表 · 附表</small></span>
+          <span class="side-link-index">02</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-break" aria-hidden="true">
+        <svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 18 C35 4 62 26 96 14 S160 4 200 15" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </div>
+
+      <div class="sidebar-quote">
+        <span class="quote-mark">“</span>
+        <p>先算清楚，再作决定。</p>
+        <small>看得见的假设，才算得清的未来。</small>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-note">
+          <svg class="icon icon-sm"><use href="#i-shield"/></svg>
+          <div><strong>数据只保存在当前浏览器</strong><small>不会上传到服务器</small></div>
+        </div>
+        <div class="sidebar-meta">
+          <span>教学与测算辅助工具</span>
+          <span>v1.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="btnMenu" aria-label="打开导航"><svg class="icon"><use href="#i-menu"/></svg></button>
+          <nav class="breadcrumb" aria-label="当前位置">
+            <span>衡策工作台</span>
+            <svg class="icon icon-xs"><use href="#i-chevron-right"/></svg>
+            <strong id="crumbCurrent">参数录入</strong>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <div class="save-state" id="saveState" title="参数会自动保存在此浏览器中">
+            <span class="save-dot"></span><span id="saveText">已自动保存</span>
+          </div>
+          <button class="btn btn-primary btn-generate" id="btnTopGenerate">
+            <svg class="icon icon-sm"><use href="#i-spark"/></svg><span>生成评估报告</span>
+          </button>
+          <button class="btn btn-ghost" id="btnBackToInput" hidden>
+            <svg class="icon icon-sm"><use href="#i-arrow-left"/></svg><span>返回修改</span>
+          </button>
+          <div class="dropdown" id="exportDropdown" hidden>
+            <button class="btn btn-primary" id="btnExport" aria-haspopup="true" aria-expanded="false">
+              <svg class="icon icon-sm"><use href="#i-download"/></svg><span>导出报告</span><svg class="icon icon-xs"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="dropdown-menu" id="exportMenu" role="menu">
+              <button class="menu-item" role="menuitem" data-export="pdf">
+                <span class="menu-icon"><svg class="icon icon-sm"><use href="#i-print"/></svg></span>
+                <span><strong>打印 / PDF</strong><small>A4 版式，适合提交与归档</small></span>
+              </button>
+              <button class="menu-item" role="menuitem" data-export="word">
+                <span class="menu-icon"><svg class="icon icon-sm"><use href="#i-word"/></svg></span>
+                <span><strong>Word 文档</strong><small>可继续编辑的 .docx 报告</small></span>
+              </button>
+              <button class="menu-item" role="menuitem" data-export="excel">
+                <span class="menu-icon"><svg class="icon icon-sm"><use href="#i-table"/></svg></span>
+                <span><strong>Excel 工作簿</strong><small>参数、指标与全套报表</small></span>
+              </button>
+              <button class="menu-item" role="menuitem" data-export="html">
+                <span class="menu-icon"><svg class="icon icon-sm"><use href="#i-code"/></svg></span>
+                <span><strong>网页快照</strong><small>单文件 HTML，可离线查看</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content" id="mainContent">
+        <!-- ============================ 参数录入 ============================ -->
+        <section class="view" id="viewInput">
+          <header class="page-head">
+            <div class="page-head-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span>FINANCIAL MODELING WORKSPACE</div>
+              <h1>把项目假设，<br>翻译成<em>可读的数字。</em></h1>
+              <p>从建设投资到资本金现金流，十一个模块把测算逻辑串成一条线。随时试算，随时回到任一环节修改。</p>
+              <div class="page-head-tags">
+                <span class="tag"><svg class="icon icon-xs"><use href="#i-check"/></svg>自动保存</span>
+                <span class="tag"><svg class="icon icon-xs"><use href="#i-spark"/></svg>实时试算</span>
+                <span class="tag"><svg class="icon icon-xs"><use href="#i-shield"/></svg>本地数据</span>
+              </div>
+            </div>
+            <aside class="snapshot" aria-label="实时测算快照">
+              <div class="snapshot-head">
+                <span><span class="pulse-dot"></span>实时测算</span>
+                <span class="snapshot-hint">随参数自动更新</span>
+              </div>
+              <div class="snapshot-grid">
+                <div class="snapshot-cell">
+                  <span>建设投资</span>
+                  <strong id="snapConInv">—</strong>
+                  <small>万元</small>
+                </div>
+                <div class="snapshot-cell">
+                  <span>项目总投资</span>
+                  <strong id="snapTotalInv">—</strong>
+                  <small>万元</small>
+                </div>
+                <div class="snapshot-cell">
+                  <span>项目资本金</span>
+                  <strong id="snapCapital">—</strong>
+                  <small>万元</small>
+                </div>
+                <div class="snapshot-cell">
+                  <span>全部投资 NPV</span>
+                  <strong id="snapNpv">—</strong>
+                  <small>万元</small>
+                </div>
+              </div>
+            </aside>
+          </header>
+
+          <div class="input-toolbar">
+            <div class="input-toolbar-copy">
+              <span class="section-count" id="sectionCount">模块 01 / 11</span>
+              <div class="step-track" aria-hidden="true"><span id="stepTrackFill"></span></div>
+            </div>
+            <div class="input-toolbar-actions">
+              <div class="dropdown" id="presetDropdown">
+                <button class="btn btn-ghost btn-sm" id="btnPreset" aria-haspopup="true" aria-expanded="false">
+                  <svg class="icon icon-sm"><use href="#i-case"/></svg><span>案例库</span><svg class="icon icon-xs"><use href="#i-chevron-down"/></svg>
+                </button>
+                <div class="dropdown-menu dropdown-menu-wide" id="presetMenu" role="menu">
+                  <div class="menu-heading">选择一个起点</div>
+                  <div id="presetList"></div>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btnReset">
+                <svg class="icon icon-sm"><use href="#i-reset"/></svg><span>恢复默认</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-tabs" id="inputNav" role="tablist" aria-label="参数模块"></div>
+          <div class="form-alert" id="formAlert" role="alert" hidden></div>
+          <div id="formRoot"></div>
+        </section>
+
+        <!-- ============================ 评估报告 ============================ -->
+        <section class="view" id="viewReport" hidden>
+          <div id="reportRoot" class="report-root"></div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <span>衡策 · 项目财务评估</span>
+        <span class="footer-dot"></span>
+        <span>依据《建设项目经济评价方法与参数》（第三版）及现行税费规则编制</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 通用确认弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+      <div class="modal-icon"><svg class="icon"><use href="#i-alert"/></svg></div>
+      <h3 id="modalTitle">确认操作</h3>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel">取消</button>
+        <button class="btn btn-primary" id="modalOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg class="icon icon-sm"><use href="#i-check"/></svg></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="assets/rules.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
